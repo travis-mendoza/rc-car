@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36" pages="2">
+  <diagram name="Page-1" id="xjDFAR6QuOKtIjvncYhQ">
+    <mxGraphModel dx="2054" dy="704" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Breadboard" vertex="1">
+          <mxGeometry height="240" width="160" x="280" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-14" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="6EXaUK-jtcWHFcTxXT5O-3" value="signal">
+          <mxGeometry relative="1" x="0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-21" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="6EXaUK-jtcWHFcTxXT5O-18" value="power">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="680" />
+              <mxPoint x="330" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Arduino&lt;div&gt;Nano&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="40" x="340" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-13" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="6EXaUK-jtcWHFcTxXT5O-2" value="power">
+          <mxGeometry relative="1" x="0.2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-15" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;" target="6EXaUK-jtcWHFcTxXT5O-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-16" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="6EXaUK-jtcWHFcTxXT5O-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="L298N" vertex="1">
+          <mxGeometry height="50" width="40" x="340" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-12" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="6EXaUK-jtcWHFcTxXT5O-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="LiPo Battery" vertex="1">
+          <mxGeometry height="60" width="120" x="300" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-5" parent="1" style="strokeWidth=2;outlineConnect=0;dashed=0;align=center;html=1;fontSize=8;shape=mxgraph.eip.channel_adapter;fillColor=#9ddbef;" value="XT60&lt;div&gt;adapter&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="20" x="320" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-6" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="6EXaUK-jtcWHFcTxXT5O-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="560" />
+              <mxPoint x="300" y="560" />
+              <mxPoint x="300" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-8" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="TT&lt;div&gt;motor&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="60" x="170" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-10" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="TT&lt;div&gt;motor&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="60" x="490" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-11" parent="1" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#4495D1;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.2d.alarm;" value="low-voltage&lt;div&gt;alarm&lt;/div&gt;" vertex="1">
+          <mxGeometry height="37.6" width="52.8" x="367.2" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-24" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.04;entryY=0.671;entryDx=0;entryDy=0;entryPerimeter=0;" target="6EXaUK-jtcWHFcTxXT5O-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="BT receiver" vertex="1">
+          <mxGeometry height="40" width="40" x="290" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-22" edge="1" parent="1" source="6EXaUK-jtcWHFcTxXT5O-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="6EXaUK-jtcWHFcTxXT5O-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6EXaUK-jtcWHFcTxXT5O-18" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="V divider" vertex="1">
+          <mxGeometry height="20" width="20" x="290" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="91QDGyl0vuoZjuAtAKWu-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Needs fuse and switch between battery and motor driver" vertex="1">
+          <mxGeometry height="30" width="60" x="210" y="590" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="bFvnQZHOXP4Kt6v202j9" name="Page-2">
+    <mxGraphModel dx="2054" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

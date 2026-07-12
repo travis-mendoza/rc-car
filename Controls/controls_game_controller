@@ -1,0 +1,139 @@
+import sys
+import time
+
+import pygame
+import serial
+
+# --- Tunables -----------------------------------------------------------
+DEADZONE = 0.05            # ignore stick noise near center
+SEND_INTERVAL_S = 0.03     # ~33 Hz serial command rate
+PRINT_INTERVAL_S = 0.1     # throttle console output so it's readable
+
+SERIAL_PORT = "COM3"       # adjust to match your Arduino's port (Device Manager)
+SERIAL_BAUD = 115200
+
+FORWARD_AXIS = 1           # left stick Y
+TURN_AXIS = 0              # left stick X
+# --------------------------------------------------------------------
+
+
+def get_joystick():
+    """Return the first connected joystick, or None if none is found."""
+    pygame.joystick.init()
+
+    if pygame.joystick.get_count() == 0:
+        return None
+
+    joystick = pygame.joystick.Joystick(0)
+    joystick.init()
+    return joystick
+
+
+def apply_deadzone(value: float, deadzone: float) -> float:
+    "REMOVES MOVEMENT NOISE"
+    if abs(value) < deadzone:
+        return 0.0
+    return value
+
+
+def arcade_drive(forward: float, turn: float) -> tuple[float, float]:
+    """
+    forward: -1.0 (full reverse) to 1.0 (full forward)
+    turn:    -1.0 (full left) to 1.0 (full right)
+    Returns (left_speed, right_speed), each in [-1.0, 1.0]
+    """
+    left = forward + turn
+    right = forward - turn
+
+    largest = max(abs(left), abs(right), 1.0)
+    left /= largest
+    right /= largest
+
+    return left, right
+
+
+def format_axes(joystick) -> str:
+    """Build a readable string of all current axis values."""
+    axis_count = joystick.get_numaxes()
+    parts = []
+
+    for axis_index in range(axis_count):
+        raw_value = joystick.get_axis(axis_index)
+        clean_value = apply_deadzone(raw_value, DEADZONE)
+        parts.append(f"axis{axis_index}={clean_value:+.2f}")
+
+    return "  ".join(parts)
+
+
+def open_serial(port: str, baud: int):
+    """Open the serial connection to the Arduino, or exit with a clear error."""
+    try:
+        ser = serial.Serial(port, baud, timeout=1)
+    except serial.SerialException as exc:
+        print(f"Could not open serial port {port}: {exc}")
+        sys.exit(1)
+
+    # Give the Arduino time to reset after the port opens (typical on USB boards).
+    time.sleep(2)
+    return ser
+
+
+def send_motor_command(ser, left: float, right: float) -> None:
+    """Encode left/right speeds (-1.0..1.0) as PWM ints and send over serial."""
+    left_pwm = int(left * 255)
+    right_pwm = int(right * 255)
+    line = f"L{left_pwm} R{right_pwm}\n"
+    ser.write(line.encode())
+
+
+def send_stop(ser) -> None:
+    ser.write(b"L0 R0\n")
+
+
+def main():
+    pygame.init()
+
+    joystick = get_joystick()
+    if joystick is None:
+        print("No controller detected. Plug in a USB controller and try again.")
+        sys.exit(1)
+
+    print(f"Connected: {joystick.get_name()}")
+    print(f"Axes: {joystick.get_numaxes()}  Buttons: {joystick.get_numbuttons()}")
+
+    ser = open_serial(SERIAL_PORT, SERIAL_BAUD)
+    print(f"Serial link up on {SERIAL_PORT} @ {SERIAL_BAUD}")
+    print("Driving from stick input. Press Ctrl+C to stop.\n")
+
+    last_send_time = 0.0
+    last_print_time = 0.0
+
+    try:
+        while True:
+            # pygame needs its event queue pumped to refresh axis state
+            pygame.event.pump()
+
+            forward = -apply_deadzone(joystick.get_axis(FORWARD_AXIS), DEADZONE)
+            turn = apply_deadzone(joystick.get_axis(TURN_AXIS), DEADZONE)
+            left, right = arcade_drive(forward, turn)
+
+            now = time.time()
+
+            if now - last_send_time >= SEND_INTERVAL_S:
+                send_motor_command(ser, left, right)
+                last_send_time = now
+
+            if now - last_print_time >= PRINT_INTERVAL_S:
+                print(f"{format_axes(joystick)}   ->   L={left:+.2f} R={right:+.2f}")
+                last_print_time = now
+
+    except KeyboardInterrupt:
+        print("\nStopped.")
+    finally:
+        send_stop(ser)
+        ser.close()
+        pygame.quit()
+
+
+if __name__ == "__main__":
+    main()
